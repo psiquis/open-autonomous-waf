@@ -20,7 +20,7 @@ Small tasks, each under about an hour and with no design decision to take. The o
 | 14 | Verify the Akamai rule and look at its Path condition | Follow [verify-a-waf.md](verify-a-waf.md#akamai-app--api-protector) on a test configuration, with no action and no activation. No code | Open |
 | 15 | Verify the Imperva filter | Follow [verify-a-waf.md](verify-a-waf.md#imperva-cloud-waf) on a test site with the alert action. No code | Open |
 | 16 | Find out what Azure Front Door compares in `RequestUri` | Follow [verify-a-waf.md](verify-a-waf.md#azure-front-door-the-path): two `Log` rules on a test policy and two requests. No code | Open |
-| 17 | Refuse `oaw backup` into a folder that does not exist | It creates the folders instead. The test is written and marked `xfail` in `tests/test_security_round1.py` | Open |
+| 17 | Refuse `oaw backup` into a folder that does not exist | It created the folders instead, so a typo in the path went unnoticed | Done in January 2027 by a contributor |
 | 18 | Say in `docs/soc.md` not to remove a connection to add it again | One sentence. The test is written and marked `xfail` | Open |
 | 19 | Remove a reviewer's reason that is one endless chain of labels | It is cut, not removed. The test is written and marked `xfail` | Open |
 | 20 | Try the demo on macOS | Follow the quick start of the [README](../README.md#quick-start) and report. No code | Open |

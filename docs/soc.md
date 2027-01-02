@@ -304,7 +304,7 @@ The console is in English and Spanish (header, or `?lang=es`). The command line 
 oaw -c soc.toml backup /backups/oaw-$(date +%F).db
 ```
 
-It is a consistent copy with the server running. It does **not** include `secrets.env`, the configuration or `ca/`: copy them separately and protect them.
+It is a consistent copy with the server running. The folder has to exist: `oaw backup` does not create it. It does **not** include `secrets.env`, the configuration or `ca/`: copy them separately and protect them.
 
 With Compose: `docker compose --profile soc run --rm server backup /var/lib/oaw/backup.db` and take the file out with `docker compose --profile soc cp server:/var/lib/oaw/backup.db .`. To restore it, stop the services and put it back with the owner the server runs as (the volume is `<project>_soc-data`, see `docker volume ls`; the image is `<project>-server`):
 

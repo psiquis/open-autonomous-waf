@@ -516,6 +516,7 @@ def test_export_and_backup(toml: list[str], tmp_path: Path, capsys: Any) -> None
     assert main([*toml, "export", "--since", "yesterday"]) == 2
 
     destination = tmp_path / "copies" / "today.db"
+    destination.parent.mkdir()
     for _ in range(2):  # the second replaces the first
         assert main([*toml, "backup", str(destination)]) == 0
     assert destination.stat().st_mode & 0o777 == 0o600 and not list(destination.parent.glob(".backup-*"))
