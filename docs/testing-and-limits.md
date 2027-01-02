@@ -188,7 +188,6 @@ The tests marked as expected failures are gaps that are known and not closed. Ea
 - A sentence with an address and no full stop is removed together with the sentence after it.
 - A domain with its dot between backticks (``evil`.`com``) is not removed: it stays as `evil. com`.
 - [soc.md](soc.md) does not say that a connection must not be removed to add it again.
-- `oaw backup` creates the folders of a destination that does not exist instead of refusing it.
 
 ## Known limits
 

@@ -305,9 +305,10 @@ class Store:
         origin = self.db.execute("PRAGMA database_list").fetchone()["file"]
         if origin and destination.exists() and destination.samefile(origin):
             raise OAWError("the backup destination is the database itself")
+        if not destination.parent.is_dir():  # a typo in the path must not go unnoticed
+            raise OAWError(f"cannot back up to {destination}: the folder {destination.parent} does not exist")
         temp = None
         try:
-            destination.parent.mkdir(parents=True, exist_ok=True)
             fd, temp = tempfile.mkstemp(dir=destination.parent, prefix=".backup-")  # born with 600 permissions
             os.close(fd)
             other = sqlite3.connect(temp)

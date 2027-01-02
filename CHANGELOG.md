@@ -20,6 +20,10 @@
 - Decisions are checked client by client in the console too: the alert queue and the service pages only offer actions on the clients where the person is an analyst.
 - `GET /api/users` gives `profiles` and `read_only` for each user, and `GET /api/session` says for each client whether the session may `decide` on it.
 
+### Fixed
+
+- `oaw backup` refuses a destination whose folder does not exist, with one `Error:` line and exit code 2. It used to create the folders, so a typo in the path went unnoticed (#84).
+
 ## 0.13.0
 
 Email: one mail server for the whole installation, own templates, several notifications per client, and a mail server in Compose. No database change.

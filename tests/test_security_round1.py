@@ -541,13 +541,11 @@ def test_a_password_from_a_pipe(tmp_path: Path) -> None:
     assert piped("una contraseña larga\n".encode() * 2).returncode == 0 and can_log_in(tmp_path, "una contraseña larga")
 
 
-@pytest.mark.xfail(
-    strict=True, reason="gap: 'oaw backup' creates the folders of a path that does not exist instead of refusing"
-)
 def test_a_backup_into_a_folder_that_does_not_exist_is_refused(tmp_path: Path, capsys: Any) -> None:
     assert main(["-c", str(soc_file(tmp_path)), "backup", str(tmp_path / "no" / "such" / "folder" / "x.db")]) == 2
     err = capsys.readouterr().err
     assert err.count("Error: ") == 1 and "Traceback" not in err
+    assert not (tmp_path / "no").exists()
 
 
 def test_what_the_user_gets_wrong_never_ends_in_a_traceback(tmp_path: Path, capsys: Any, monkeypatch: Any) -> None:
