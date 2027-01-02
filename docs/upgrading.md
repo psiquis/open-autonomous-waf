@@ -4,7 +4,7 @@ Patch releases (0.9.x) change no database schema. A minor release may migrate it
 
 ## Every upgrade
 
-1. Make a backup: `oaw -c soc.toml backup /backups/oaw-$(date +%F).db`. It does not include `secrets.env`, the configuration or `ca/`: copy them too.
+1. Make a backup: `oaw -c soc.toml backup /backups/oaw-$(date +%F).db` (the folder has to exist). It does not include `secrets.env`, the configuration or `ca/`: copy them too.
 2. Stop the server (or the `run --loop` process), install the new version and start it. The database migrates on its own.
 3. Check with `oaw -c soc.toml check`.
 

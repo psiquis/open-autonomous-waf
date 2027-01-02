@@ -548,6 +548,12 @@ def test_a_backup_into_a_folder_that_does_not_exist_is_refused(tmp_path: Path, c
     assert not (tmp_path / "no").exists()
 
 
+def test_a_backup_below_something_that_is_a_file_is_refused(tmp_path: Path, capsys: Any) -> None:
+    (tmp_path / "a-file").write_text("kept")
+    assert main(["-c", str(soc_file(tmp_path)), "backup", str(tmp_path / "a-file" / "x.db")]) == 2
+    assert "is not an existing folder" in capsys.readouterr().err and (tmp_path / "a-file").read_text() == "kept"
+
+
 def test_what_the_user_gets_wrong_never_ends_in_a_traceback(tmp_path: Path, capsys: Any, monkeypatch: Any) -> None:
     toml = str(soc_file(tmp_path))
     assert main(["-c", str(tmp_path), "users"]) == 2  # a folder

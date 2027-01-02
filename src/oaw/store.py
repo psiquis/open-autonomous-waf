@@ -306,7 +306,7 @@ class Store:
         if origin and destination.exists() and destination.samefile(origin):
             raise OAWError("the backup destination is the database itself")
         if not destination.parent.is_dir():  # a typo in the path must not go unnoticed
-            raise OAWError(f"cannot back up to {destination}: the folder {destination.parent} does not exist")
+            raise OAWError(f"cannot back up to {destination}: {destination.parent} is not an existing folder")
         temp = None
         try:
             fd, temp = tempfile.mkstemp(dir=destination.parent, prefix=".backup-")  # born with 600 permissions
